@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+
+About page
+
+{% endblock %}
+
+{% block content %}
+
+  <!-- About Page Content -->
+
+<section class="relative">
+  <img src="{% static "images/banner.jpg" %}" 
+       alt="Hero Banner" 
+       class="w-full h-[60vh] object-cover">
+  <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Welcome to AKN Blogs</h1>
+    <p class="text-lg md:text-xl text-gray-200 max-w-2xl">
+      Discover tutorials, technology insights, and practical guides designed to help you learn and grow 🚀
+    </p>
+  </div>
+</section>
+<section class="container mx-auto py-16 px-6">
+  <div class="bg-gray-900 rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+    
+    <div class="md:w-2/5 w-full overflow-hidden">
+      <img src="{% static "images/about_page.jpg" %}" alt="Technology Hero Banner"
+           class="w-full h-full object-cover transform transition duration-500 hover:scale-105 hover:-translate-y-2">
+    </div>
+
+    <div class="md:w-3/5 w-full p-10 flex flex-col justify-center">
+      <h2 class="text-3xl font-bold text-blue-400 mb-6">About Blogs</h2>
+      <p class="text-gray-300 mb-4 leading-relaxed">
+        Welcome to <span class="font-semibold text-blue-500">AKN Blogs</span>,  
+        a place where we share knowledge, tutorials, and ideas on technology, programming, 
+        and personal development. Our goal is to create simple, easy-to-understand, 
+        and practical content that helps students and developers grow their skills.
+      </p>
+      <p class="text-gray-400 mb-6 leading-relaxed">
+        We believe in learning by doing. That’s why all our blogs are filled with examples, 
+        visuals, and step-by-step guides. Whether you’re just starting or already experienced, 
+        you’ll always find something useful here.
+      </p>
+      <a href="contact.html"
+         class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition">
+        Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Our Team Section -->
+<section class="bg-gray-900 py-16">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold text-white">OUR TEAM</h2>
+    <p class="mt-4 text-gray-400 max-w-3xl mx-auto">
+      We have an entire team of geniuses behind us who are experts in everything – 
+      from customer service, to social media, to videography, to assisting with projects. 
+      They are EVERYTHING.
+    </p>
+    <p class="mt-2 text-gray-500">
+      Our team helps keep it all running smoothly.
+    </p>
+  </div>
+
+  <div class="mt-12 space-y-10 max-w-4xl mx-auto">
+    <!-- Team Member 1 -->
+    <div class="flex items-center space-x-6 bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+      <img src="{% static "images/blog_page/team2.png" %}" alt="Team Member" class="w-28 h-28 rounded-full border-4 border-gray-700">
+      <div>
+        <h3 class="text-xl font-bold text-blue-400">ER. Abhinav Srivastava</h3>
+        <p class="text-gray-300 mt-2 text-sm">
+          Abinav is the chief tech consultant and advisor. 
+          He manages day-to-day operations and hosts the Food Blogger Pro podcast. 
+          He loves coffee and lives in Minnesota with his family. 
+        </p>
+      </div>
+    </div>
+
+    <!-- Team Member 2 -->
+    <div class="flex items-center space-x-6 bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+      <img src="{% static "images/blog_page/team3.jpg" %}" alt="Team Member" class="w-28 h-28 rounded-full border-4 border-gray-700">
+      <div>
+        <h3 class="text-xl font-bold text-blue-400">Anuj Kumar nirmal</h3>
+        <p class="text-gray-300 mt-2 text-sm">
+          Anuj is the author, and creator behind Pinch of Yum. 
+          he develops recipes and writes content for the blog and Instagram. 
+          What started as a hobby is now a full-fledged business.
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-6 bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+      <img src="{% static "images/blog_page/team1.jpg" %}" alt="Team Member" class="w-28 h-28 rounded-full border-4 border-gray-700">
+      <div>
+        <h3 class="text-xl font-bold text-blue-400">Adarsh</h3>
+        <p class="text-gray-300 mt-2 text-sm">
+          Adarsh is the photographer and creator behind Pinch of Yum. 
+          he develops recipes and writes content for the blog and Instagram. 
+          What started as a hobby is now a full-fledged business.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+{% endblock %}

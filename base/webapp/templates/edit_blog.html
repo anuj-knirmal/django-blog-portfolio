@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Blog - {{ blog.title }}{% endblock %}
+
+{% block content %}
+<section class="bg-gray-900 min-h-screen py-12 px-6 text-white flex justify-center">
+  <div class="w-full max-w-4xl bg-gray-800 rounded-2xl shadow-lg p-10">
+
+    <h1 class="text-3xl font-extrabold text-blue-400 mb-8 text-center">Edit Your Blog Post</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-8">
+      {% csrf_token %}
+      {{ form.media }} 
+
+      <!-- Title -->
+      <div>
+        <label for="{{ form.title.id_for_label }}" class="block text-sm font-semibold mb-2">Title</label>
+        {{ form.title }}
+        {% for error in form.title.errors %}
+          <p class="text-red-500 mt-1 text-sm">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <!-- Content -->
+      <div>
+        <label for="{{ form.content.id_for_label }}" class="block text-sm font-semibold mb-2">Short Content</label>
+        {{ form.content }}
+        {% for error in form.content.errors %}
+          <p class="text-red-500 mt-1 text-sm">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <!-- Body -->
+      <div>
+        <label for="{{ form.body.id_for_label }}" class="block text-sm font-semibold mb-2 text-white">Body (Detailed Content)</label>
+        {{ form.body|safe }} 
+        {% for error in form.body.errors %}
+          <p class="text-red-500 mt-1 text-sm">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label for="{{ form.category_new.id_for_label }}" class="block text-sm font-semibold mb-2">Category</label>
+        {{ form.category_new }}
+        {% for error in form.category_new.errors %}
+          <p class="text-red-500 mt-1 text-sm">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <!-- Image Upload -->
+      <div>
+        <label class="block text-sm font-semibold mb-2">Current Image</label>
+        {% if blog.img %}
+          <img src="{{ blog.img.url }}" alt="Current Image" class="h-40 w-full object-cover rounded-lg mb-3 border border-gray-600 shadow-md">
+        {% else %}
+          <p class="text-gray-400 italic mb-3">No image uploaded yet.</p>
+        {% endif %}
+        <label for="{{ form.img.id_for_label }}" class="block mb-1 text-sm font-medium">Change Image</label>
+        {{ form.img }}
+        {% for error in form.img.errors %}
+          <p class="text-red-500 mt-1 text-sm">{{ error }}</p>
+        {% endfor %}
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-right">
+        <button type="submit" 
+                class="bg-blue-600 hover:bg-blue-700 transition rounded-full px-8 py-3 font-semibold shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-500">
+          Save Changes
+        </button>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<!-- CKEditor Dark Mode Styles -->
+<style>
+  /* For CKEditor 5 inline editor */
+  .ck-editor__editable_inline {
+    background-color: #1f2937 !important; /* Tailwind bg-gray-800 */
+    color: #f9fafb !important;           /* Tailwind text-gray-50 */
+    min-height: 250px;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  /* Scrollbar for editor (optional) */
+  .ck-editor__editable_inline::-webkit-scrollbar {
+    width: 8px;
+  }
+  .ck-editor__editable_inline::-webkit-scrollbar-thumb {
+    background-color: #4b5563; /* Tailwind gray-600 */
+    border-radius: 10px;
+  }
+
+  /* For CKEditor 4 classic editor */
+  .cke_editable {
+    background-color: #1f2937 !important;
+    color: #f9fafb !important;
+    min-height: 250px;
+  }
+</style>
+
+{% endblock %}

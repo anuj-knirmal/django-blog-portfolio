@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Blog Page
+{% endblock %}
+
+{% block content %}
+<section class="bg-gray-900 text-gray-200 min-h-screen py-12 px-4 sm:px-6">
+
+<!-- Page Title Section -->
+<div class="text-center mb-16 relative">
+  
+  <!-- Subtle Decorative Line (Optional) -->
+  <div class="absolute left-1/2 -translate-x-1/2 top-0 h-1 w-24 bg-blue-600 rounded-full mb-4"></div>
+
+  <!-- Main Title -->
+  <h2 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500 drop-shadow-sm">
+    Discover Our Blogs
+  </h2>
+
+  <!-- Subtitle -->
+  <p class="text-gray-400 text-lg mt-4 max-w-xl mx-auto">
+    Explore categories, stay updated, and dive into helpful content crafted with curiosity and creativity.
+  </p>
+
+  <!-- Animated Sparkle Icon (Optional flare) -->
+  <div class="mt-6">
+    <i class="fa-solid fa-sparkles text-yellow-400 text-2xl animate-pulse"></i>
+  </div>
+</div>
+
+
+  <!-- Loop through categories and blogs -->
+  <div class="space-y-20">
+    {% for item in blogs_by_category %}
+      <div>
+        <!-- Category Title -->
+        <h3 class="text-2xl font-semibold text-blue-400 mb-6">{{ item.category.name }}</h3>
+
+        <!-- Blog Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-4 md:mx-10">
+          {% for blog in item.blogs %}
+            <div class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 flex flex-col">
+
+              <!-- Image with hover zoom -->
+              <div class="relative overflow-hidden">
+                <a href="{% url 'blog_detail' slug=blog.slug %}">
+                  <img src="{{ blog.img.url }}" alt="Blog Image"
+                    class="w-full h-48 object-cover transform transition-transform duration-300 group-hover:scale-110" />
+                </a>
+              </div>
+
+              <!-- Content -->
+              <div class="p-5 flex flex-col justify-between flex-grow">
+                    <h5 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition">
+                      {{ blog.title }}
+                    </h5>
+                    <p class="text-gray-600 text-sm mb-4">
+                      {{ blog.content|truncatechars:100 }}
+                    </p>
+
+                <!-- Read More Button -->
+                <a href="{% url 'blog_detail' slug=blog.slug %}"
+                   class="inline-flex items-center gap-2 text-sm bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                  Read More <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+</section>
+{% endblock %}

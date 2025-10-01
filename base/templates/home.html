@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+ {% load static %}
+
+
+{% block title %}
+
+Home page
+
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gray-900 text-white h-[60vh] sm:h-screen flex items-center justify-center">
+  <div class="text-center max-w-2xl px-6 hero-banner">
+    <h1 class="text-4xl md:text-6xl font-bold mb-6">
+      Share Your <span class="text-blue-400">Stories</span> & Inspire the World
+    </h1>
+    <p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
+      A creative space to read, write, and connect with new ideas.
+    </p>
+    <a href="{% url "blog" %}" 
+       class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-medium transition duration-300 text-base sm:text-lg">
+       🚀 Get Started
+    </a>
+  </div>
+</section>
+
+  <!-- Blog Posts Section -->
+  <section  id ="blog-section" class="container mx-auto mt-10 px-4 scroll-mt-20">
+   <div class="flex flex-wrap -mx-6">
+  {% for blog in page_obj %}
+    <div class="blog-card w-full md:w-1/2 lg:w-1/3 px-6 mb-20 transform transition-all duration-300 hover:-translate-y-2 group">
+
+      <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl flex flex-col h-full">
+
+        <!-- Image with Zoom + Category Badge -->
+        <div class="relative overflow-hidden">
+          <a href="{% url 'blog_detail' slug=blog.slug %}">
+            <img src="{{ blog.img.url }}" alt="{{ blog.title }}"
+              class="h-48 w-full object-cover transform transition-transform duration-300 group-hover:scale-110" />
+          </a>
+        </div>
+
+        <!-- Content Section -->
+        <div class="p-5 flex flex-col justify-between flex-grow">
+          <h5 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition blog-title">
+            {{ blog.title }}
+          </h5>
+          <p class="text-gray-600 text-sm mb-4">
+            {{ blog.content|truncatechars:100 }}
+          </p>
+
+          <!-- Read More Button -->
+          <a href="{% url 'blog_detail' slug=blog.slug %}"
+            class="inline-flex items-center gap-2 text-sm bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+            Read More <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Footer with Author & Date -->
+        <div class="px-5 py-3 text-gray-500 text-xs border-t flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-user text-gray-500"></i>
+            {{ blog.author }}
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-calendar-alt text-gray-500"></i>
+            {{ blog.created_at|date:"M d, Y" }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+
+   <!-- Pagination Controls -->
+<div class="flex justify-center mt-10" id="pagination">
+  <div class="inline-flex items-center space-x-4">
+    {% if page_obj.has_previous %}
+      <a href="?q={{ search_query }}&page=1" class="px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-600">First</a>
+      <a href="?q={{ search_query }}&page={{ page_obj.previous_page_number }}" class="px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-600">Previous</a>
+    {% endif %}
+
+    <span class="px-4 py-2 text-gray-600">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a href="?q={{ search_query }}&page={{ page_obj.next_page_number }}" class="px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-600">Next</a>
+      <a href="?q={{ search_query }}&page={{ page_obj.paginator.num_pages }}" class="px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-600">Last</a>
+    {% endif %}
+  </div>
+</div>
+
+</section>
+
+   <p id="no-results" class="text-center text-gray-500 hidden mt-6">No blog posts found.</p>
+
+  <!-- JS goes here -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasQuery = urlParams.has('q') || urlParams.has('page');
+    const blogSection = document.getElementById('blog-section');
+
+    if (hasQuery && blogSection) {
+      blogSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+
+
+{% endblock %}

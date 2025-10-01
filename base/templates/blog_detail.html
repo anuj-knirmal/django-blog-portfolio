@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Main content -->
+    <div class="lg:col-span-2 space-y-8">
+      
+      <!-- Blog Post -->
+      <article class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+        {% if blog.img %}
+          <img src="{{ blog.img.url  }}" alt="{{ blog.title }}" class="w-full h-auto rounded mb-6" />
+        {% endif %}
+        
+        <h1 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white">{{ blog.title }}</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+          By <span class="font-semibold">{{ blog.author }}</span> • {{ blog.created_at|date:"M d, Y" }}
+        </p>
+        
+        <div class="text-base leading-7 text-gray-700 dark:text-gray-200">
+          {{ blog.body|safe  }} {{blog.content}}
+        </div>
+      </article>
+
+      <!-- Comments Section -->
+
+        <section class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+            Comments ({{ comments.count }})
+          </h2>
+
+          {% for comment in comments %}
+            <div class="flex items-start space-x-4 mb-6">
+              <img src="https://bootdey.com/img/Content/avatar/avatar{{ forloop.counter }}.png"
+                  alt="{{ comment.user.username }}"
+                  class="w-12 h-12 rounded-full" />
+            <div>
+              <h5 class="font-semibold text-gray-800 dark:text-gray-100">{{ comment.user.username }}</h5>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{{ comment.created_at|date:"M d, Y H:i" }}</p>
+              <p class="mt-2 text-gray-700 dark:text-gray-300">{{ comment.comment }}</p>
+
+              <button class="text-sm text-blue-400 mt-2 hover:underline"
+                      onclick="toggleReplyForm({{ comment.id }})">Reply</button>
+
+        <!-- Comment Reply Form -->
+        {% if user.is_authenticated %}
+              <form method="POST" id="reply-form-{{ comment.id }}" class="reply-form hidden relative mt-3">
+        {% csrf_token %}
+        <input type="hidden" name="comment_id" value="{{ comment.id }}">
+
+        <input name="reply_comment" placeholder="Write a reply..."
+          type="text"
+          class="w-full pr-12 p-3 rounded-lg border border-gray-300 bg-gray-100 dark:bg-gray-700 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"  >
+        <button type="submit"
+          class="absolute top-1/2 right-3 -translate-y-1/2 text-blue-600 hover:text-blue-800"
+          aria-label="Submit Reply">
+          <i class="fas fa-paper-plane fa-lg"></i>
+        </button>
+      </form>
+        {% else %}
+        <p class="text-gray-400 mt-2">Please <a href="{% url 'login' %}" class="text-blue-400">login</a> to reply.</p>
+        {% endif %}
+
+        <!-- Replies -->
+        {% for reply in comment.reply_comment.all %}
+          <div class="ml-6 mt-4 bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+            <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+              <span class="font-semibold text-green-500 dark:text-green-300">{{ reply.user.username }}</span>
+              <span>{{ reply.created_at|date:"M d, Y H:i" }}</span>
+            </div>
+            <p class="mt-1 text-gray-800 dark:text-gray-100">{{ reply.reply_comment }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-gray-500 dark:text-gray-400">No comments yet. Be the first one!</p>
+  {% endfor %}
+</section>
+
+<!-- New Comment Form -->
+<section class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+  <h2 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Leave a Comment</h2>
+
+  {% if user.is_authenticated %}
+    <form method="POST" class="relative w-full max-w-xl mx-auto">
+   {% csrf_token %}
+
+<input type="text" placeholder="Enter here comment" name="comment"
+class="w-full resize-none rounded-lg border border-gray-300 p-4 pr-12 text-gray-900 dark:text-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+  <button type="submit" 
+    class="absolute top-1/2 right-3 -translate-y-1/2 text-blue-600 hover:text-blue-800"
+    aria-label="Post Comment"
+  >
+    <i class="fas fa-paper-plane fa-lg"></i>
+  </button>
+</form>
+  {% else %}
+    <p class="text-gray-400">Please <a href="{% url 'login' %}" class="text-blue-400">login</a> to comment.</p>
+  {% endif %}
+</section>
+
+
+
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="space-y-8">
+
+<!-- Categories -->
+
+<div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
+  <h2 class="font-semibold mb-4 text-gray-900 dark:text-white">Categories</h2>
+
+  <div class="flex flex-wrap gap-2">
+    {% for category in categories %}
+      <a href="{% url "blog" %}"
+         class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900 dark:text-blue-300 shadow-sm hover:shadow-md hover:bg-blue-200 dark:hover:bg-blue-700 transition">
+  {{ category.name }}
+      </a>
+    {% empty %}
+      <span class="text-gray-500">No categories found.</span>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+     <!-- Popular Posts -->
+<div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
+  <h2 class="font-semibold mb-4 text-gray-900 dark:text-white">Popular Posts</h2>
+  <div class="space-y-4">
+    {% for blog in popular_blogs %}
+      <div>
+        <p class="font-medium text-blue-600 dark:text-blue-400">
+          <a href="{% url 'blog_detail' slug=blog.slug %}">{{ blog.title|truncatewords:8 }}</a>
+        </p>
+        <span class="text-sm text-gray-500 dark:text-gray-400">
+          {{ blog.created_at|date:"M d, Y" }} &middot; 👁️ {{ blog.views }} views
+        </span>
+        {% if blog.img %}
+          <a href="{% url 'blog_detail' slug=blog.slug %}"><img src="{{ blog.img.url  }}" alt="Blog Image" class="mt-2 rounded w-full h-32 object-cover" /></a>
+        {% else %}
+          <img src="https://via.placeholder.com/300x200?text=No+Image" class="mt-2 rounded w-full h-32 object-cover" />
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="text-gray-500">No popular posts found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+      <!-- Newsletter -->
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-gray-800 dark:to-gray-900 p-6 rounded-xl shadow-md transition duration-300 hover:shadow-lg">
+  <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">📬 Join Our Newsletter</h2>
+  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+    Get the latest blogs, updates, and exclusive offers straight to your inbox.
+  </p>
+
+  <form action="#" method="POST" class="flex flex-col sm:flex-row gap-3">
+    <input type="email" name="email" placeholder="Your email address"
+      class="flex-1 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+
+    <button type="submit"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition duration-300">
+      Subscribe
+    </button>
+  </form>
+</div>
+
+<!--Ad Box / Promotion-->
+<div class="bg-gray-800 border border-gray-700 rounded-xl p-5 shadow-md transition hover:shadow-lg">
+  <div class="flex items-center space-x-3 mb-3">
+    <div class="bg-blue-600 p-2 rounded-full text-white">
+      <i class="fas fa-rocket fa-lg"></i>
+    </div>
+    <h2 class="text-lg font-semibold text-white">Launching Soon!</h2>
+  </div>
+  <p class="text-sm text-gray-300 mb-4">
+    Our premium tech course is coming next month. Get ready for early access and exclusive content!
+  </p>
+  <a href="#"
+     class="mt-4 px-4 py-2 border border-white rounded hover:bg-white hover:text-indigo-600 transition">
+    Learn More
+  </a>
+</div>
+
+
+
+
+<!--- Mini Poll / Voting Widget-->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<form id="feedback-form" class="bg-white dark:bg-gray-800 p-6 rounded shadow max-w-md mx-auto">
+      <p class="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+        Did you find this article helpful?
+      </p>
+
+    <div class="flex space-x-4 mb-6">
+      <button type="button" id="btn-yes" class="flex items-center space-x-2 px-6 py-3 rounded bg-green-600 hover:bg-green-700 text-white font-semibold transition">
+        <i class="fas fa-thumbs-up"></i>
+        <span>Absolutely!</span>
+      </button>
+      <button type="button" id="btn-no" class="flex items-center space-x-2 px-6 py-3 rounded bg-red-600 hover:bg-red-700 text-white font-semibold transition">
+        <i class="fas fa-thumbs-down"></i>
+        <span>Not really</span>
+      </button>
+    </div>
+
+    <div id="star-rating" class="hidden mb-6">
+      <label class="block mb-3 font-medium text-gray-800 dark:text-gray-200">Please rate your experience:</label>
+      <div class="flex space-x-2 text-yellow-400 text-3xl cursor-pointer">
+        <i class="fa-regular fa-star star" data-value="1"></i>
+        <i class="fa-regular fa-star star" data-value="2"></i>
+        <i class="fa-regular fa-star star" data-value="3"></i>
+        <i class="fa-regular fa-star star" data-value="4"></i>
+        <i class="fa-regular fa-star star" data-value="5"></i>
+      </div>
+      <input type="hidden" name="rating" id="rating-value" value="">
+    </div>
+
+    <div id="improvement-text" class="hidden mb-6">
+      <label for="improvement" class="block mb-3 font-medium text-gray-800 dark:text-gray-200">How can we improve?</label>
+      <textarea id="improvement" name="improvement" rows="4" 
+                class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Your feedback helps us improve..."></textarea>
+    </div>
+
+    <button type="submit" 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded transition">
+      Submit Feedback
+    </button>
+</form>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+  </div>
+</div>
+
+<!-- JS: Toggle Reply -->
+<script>
+  function toggleReplyForm(commentId) {
+    const form = document.getElementById(`reply-form-${commentId}`);
+    form.classList.toggle('hidden');
+  }
+</script>
+
+
+
+
+
+{% endblock %}
+

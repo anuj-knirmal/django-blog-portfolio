@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-6 bg-gray-800 rounded-xl shadow-lg text-white mt-12">
+    <h2 class="text-3xl font-bold mb-6 text-blue-400">Create New Blog Post</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded transition">
+            Publish Blog
+        </button>
+    </form>
+</div>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.16.2/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace('{{ form.body.id_for_label }}', {
+        height: 300,
+        removeButtons: 'PasteFromWord'
+    });
+</script>
+{% endblock %}
